@@ -1,0 +1,67 @@
+name: CI and Deploy
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: satyam-production-deploy
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Syntax Check & CSS Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run JavaScript syntax checks
+        run: npm run check
+
+      - name: Build Tailwind CSS
+        run: npm run build:css
+
+  deploy:
+    name: Deploy to Oracle Cloud Production
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check deployment secrets
+        id: check_secrets
+        env:
+          PROD_HOST: ${{ secrets.ORACLE_HOST }}
+          PROD_USER: ${{ secrets.ORACLE_USER }}
+          PROD_SSH_KEY: ${{ secrets.ORACLE_SSH_KEY }}
+        run: |
+          if [ -n "$PROD_HOST" ] && [ -n "$PROD_USER" ] && [ -n "$PROD_SSH_KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Deployment secrets (ORACLE_HOST, ORACLE_USER, ORACLE_SSH_KEY) not configured yet; skipping remote deploy."
+          fi
+
+      - name: Deploy over SSH
+        if: steps.check_secrets.outputs.configured == 'true'
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.ORACLE_HOST }}
+          username: ${{ secrets.ORACLE_USER }}
+          key: ${{ secrets.ORACLE_SSH_KEY }}
+          port: 22
+          script_stop: true
+          script: |
+            /home/ubuntu/satyam/scripts/deploy.sh

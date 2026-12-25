@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Satyam Grama Sangham</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-brand-light font-sans text-slate-800 pt-32">
+    <header></header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="bg-brand-secondary text-white py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">About Satyam Grama Sangham</h1>
+                <p class="text-xl text-blue-100 max-w-2xl mx-auto">Dedicated to rural transformation since 2005.</p>
+            </div>
+        </section>
+
+        <!-- History & Vision -->
+        <section class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="flex flex-col">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6">Our History</h2>
+                    <div class="bg-brand-light p-8 rounded-xl border-l-4 border-brand-primary h-full flex flex-col justify-between shadow-sm">
+                        <div>
+                            <p class="text-lg text-brand-primary font-bold italic mb-4">
+                                "Employment for all, Income for all."
+                            </p>
+                            <p class="text-gray-600 leading-relaxed line-clamp-4 text-base">
+                                Our journey began on June 3, 2009, when we were first registered as the Satyam Natures Village
+                                Society under the Kerala State Registration Department. By 2010, as our scope and ambitions
+                                expanded, we officially embraced the name Satyam Grama Sangham (SGS). For over a decade, SGS has championed an integrated approach to community development across Kerala, bridging the financial literacy gap.
+                            </p>
+                        </div>
+                        <div>
+                            <button id="open-history-modal-btn" class="mt-6 text-brand-primary font-bold hover:text-orange-600 transition-all inline-flex items-center gap-1 bg-white border border-orange-100 hover:border-orange-250 px-5 py-2.5 rounded-xl shadow-sm hover:shadow-md">
+                                <span>See More</span>
+                                <svg class="w-4 h-4 ml-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6">Our Vision</h2>
+                    <div class="bg-brand-light p-8 rounded-xl border-l-4 border-brand-secondary h-full flex flex-col justify-between shadow-sm">
+                        <p class="text-lg text-gray-700 italic my-auto">
+                            "A fair and educated society where women, children, and all people have equal rights and the
+                            chance to succeed."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificates & Documents -->
+        <section class="py-16 bg-white border-t border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Official Certificates & Documents</h2>
+                <div id="certificates-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="py-16 bg-gray-50 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Meet Our Team</h2>
+
+                <!-- Slider View Wrapper (Top 4 Members) -->
+                <div id="team-slider-wrapper" class="relative w-full px-4 sm:px-8">
+                    <div class="overflow-hidden w-full">
+                        <div id="team-slider-track"
+                            class="flex transition-transform duration-500 ease-in-out gap-6 py-2">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <button id="team-prev-btn"
+                        class="absolute left-0 top-1/2 -translate-y-1/2 bg-white/95 border border-gray-200 text-gray-800 hover:text-brand-primary w-11 h-11 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all z-10 -ml-2 sm:-ml-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7">
+                            </path>
+                        </svg>
+                    </button>
+                    <button id="team-next-btn"
+                        class="absolute right-0 top-1/2 -translate-y-1/2 bg-white/95 border border-gray-200 text-gray-800 hover:text-brand-primary w-11 h-11 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all z-10 -mr-2 sm:-mr-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Grid View Wrapper (All Members) -->
+                <div id="team-grid-container"
+                    class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                    <!-- Injected via JS -->
+                </div>
+
+                <!-- View Toggle Button Container -->
+                <div id="team-toggle-container" class="text-center mt-12 hidden">
+                    <button id="toggle-team-view-btn"
+                        class="inline-flex items-center gap-2 bg-brand-primary hover:bg-orange-600 text-white font-bold px-8 py-3 rounded-xl shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                        <span>See All Members</span>
+                        <svg class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- History Modal Popup -->
+    <div id="history-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <!-- Backdrop Blur -->
+        <div id="history-modal-overlay" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300 opacity-0"></div>
+        
+        <!-- Modal Content Box -->
+        <div id="history-modal-content" class="relative bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-hidden z-10 transform scale-95 opacity-0 transition-all duration-300 border border-gray-100 flex flex-col">
+            <!-- Header -->
+            <div class="bg-white border-b border-gray-150 px-6 py-4 flex items-center justify-between flex-shrink-0">
+                <h3 class="text-2xl font-bold text-gray-950">Our History</h3>
+                <button id="close-history-modal-btn" class="text-gray-400 hover:text-gray-650 hover:bg-gray-100 p-2 rounded-xl transition-all">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Body (Scrollable) -->
+            <div class="p-8 space-y-6 text-gray-700 overflow-y-auto">
+                <div class="border-l-4 border-brand-primary pl-4 bg-brand-light/50 py-3 pr-4 rounded-r-xl">
+                    <p class="text-lg font-bold text-brand-primary italic">"Employment for all, Income for all."</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">The Roots of Satyam Grama Sangham</h4>
+                    <p class="leading-relaxed">
+                        Our journey began on June 3, 2009, when we were first registered as the Satyam Natures Village Society under the Kerala State Registration Department. By 2010, as our scope and ambitions expanded, we officially embraced the name Satyam Grama Sangham (SGS).
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">A Legacy of Empowerment & Livelihood</h4>
+                    <p class="leading-relaxed">
+                        For over a decade, SGS has championed an integrated approach to community development across Kerala. We believe in the power of bringing people together. By forming and nurturing Self-Help Groups (SHGs), we have successfully bridged the gap between basic financial literacy and true micro-enterprise development.
+                    </p>
+                    <p class="leading-relaxed mt-3">
+                        A proud milestone in our journey is our flagship Jute Craft and Livelihood initiative. As the exclusive provider of Jute Board programs in Kerala and holding the prestigious Jute Mark certification, we have trained over 200 rural people—primarily women—in jute handicraft and bag manufacturing under the JRCPC program.
+                    </p>
+                    <p class="leading-relaxed mt-3">
+                        From driving these essential skill-building programs to establishing healthcare camps and organizing disaster relief, our history is defined by action.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">Recognized for Impact</h4>
+                    <p class="leading-relaxed mb-4">
+                        Our commitment to transparency, skill development, and social welfare is backed by major national accreditations. We are proudly registered with:
+                    </p>
+                    <ul class="space-y-3 pl-2 mb-2">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-brand-primary text-xl flex-shrink-0">✓</span>
+                            <span><strong>Skill India (NSDC)</strong> as an official Training Provider.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-brand-primary text-xl flex-shrink-0">✓</span>
+                            <span><strong>NGO Darpan</strong> under the NITI Aayog NGO Partnership.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-brand-primary text-xl flex-shrink-0">✓</span>
+                            <span><strong>National Career Service</strong> as a recognized Skill Provider.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-brand-primary text-xl flex-shrink-0">✓</span>
+                            <span><strong>DDU-GKY</strong> as a Permanent Implementing Agency (PIA).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-brand-primary text-xl flex-shrink-0">✓</span>
+                            <span><strong>National Jute Board</strong> as an authorized JRCPC training provider holding Jute Mark certification.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer></footer>
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

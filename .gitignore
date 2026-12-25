@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+
+# Logs & backups
+*.log
+npm-debug.log*
+logs/
+backups/
+*.tar.gz
+*.bak
+
+# Runtime data & user uploads (preserve static assets in public/images/)
+server/data.json
+server/*.sqlite*
+data/*.db
+uploads/
+public/images/[0-9]*-*
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

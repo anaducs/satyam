@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Satyam Grama Sangham</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-sans text-slate-800 pt-32">
+    <header></header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="bg-gray-900 px-6 py-4">
+                <h1 class="text-2xl font-bold text-white">Admin Dashboard</h1>
+            </div>
+            
+            <div class="p-6 max-w-5xl mx-auto space-y-8">
+                <!-- Manage Team Members Card -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-gray-900 mb-2 flex items-center gap-2">
+                        <span class="text-brand-secondary">👥</span> Manage Team Members
+                    </h2>
+                    <p class="text-sm text-gray-500 mb-6">Add new team members or delete existing ones from the list below.</p>
+                    
+                    <form id="team-form" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Name</label>
+                                <input type="text" id="team-name" required class="w-full text-sm border border-gray-300 rounded-lg p-2.5 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all bg-gray-50" placeholder="e.g. Arjun Sharma">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Role</label>
+                                <input type="text" id="team-role" required class="w-full text-sm border border-gray-300 rounded-lg p-2.5 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all bg-gray-50" placeholder="e.g. Founder & Director">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Image URL</label>
+                                <input type="text" id="team-photo-url" class="w-full text-sm border border-gray-300 rounded-lg p-2.5 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all bg-gray-50" placeholder="Paste /images/url or upload a file">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Or Upload Image File</label>
+                                <input type="file" id="team-photo-file" accept="image/*" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-brand-primary file:text-white hover:file:bg-orange-600 cursor-pointer">
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="bg-brand-secondary hover:bg-green-700 text-white font-bold py-2.5 px-6 rounded-lg shadow-sm hover:shadow transition-all text-sm">Save Team Member</button>
+                        </div>
+                    </form>
+                    
+                    <div class="mt-8 border-t border-gray-100 pt-6">
+                        <h3 class="text-sm font-bold text-gray-700 mb-4 uppercase tracking-wider">Current Team Members</h3>
+                        <div id="team-list" class="space-y-3 max-h-80 overflow-y-auto pr-2">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manage Newsletters Card -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-gray-900 mb-2 flex items-center gap-2">
+                        <span class="text-brand-primary">📰</span> Manage Newsletters
+                    </h2>
+                    <p class="text-sm text-gray-500 mb-6">Create new newsletters with a month & year and Google Drive PDF link.</p>
+                    
+                    <form id="newsletter-form" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Month & Year</label>
+                                <input type="text" id="newsletter-month" required class="w-full text-sm border border-gray-300 rounded-lg p-2.5 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all bg-gray-50" placeholder="e.g., June 2026">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Google Drive PDF Link</label>
+                                <input type="url" id="newsletter-link" required class="w-full text-sm border border-gray-300 rounded-lg p-2.5 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all bg-gray-50" placeholder="e.g., https://drive.google.com/...">
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="bg-brand-primary hover:bg-orange-600 text-white font-bold py-2.5 px-6 rounded-lg shadow-sm hover:shadow transition-all text-sm">Add Newsletter</button>
+                        </div>
+                    </form>
+
+                    <div class="mt-8 border-t border-gray-100 pt-6">
+                        <h3 class="text-sm font-bold text-gray-700 mb-4 uppercase tracking-wider">Saved Newsletters</h3>
+                        <div id="newsletter-list" class="space-y-3 max-h-60 overflow-y-auto pr-2">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manage Carousel Card -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-gray-900 mb-2 flex items-center gap-2">
+                        <span class="text-brand-secondary">🎠</span> Manage Carousel
+                    </h2>
+                    <p class="text-sm text-gray-500 mb-6">Update the main homepage carousel images and text captions.</p>
+                    
+                    <div id="carousel-slides-editor" class="space-y-6">
+                        <!-- Existing slides will render here as small edit blocks with Update/Delete buttons -->
+                    </div>
+
+                    <div class="mt-8 border-t border-gray-100 pt-6">
+                        <h3 class="text-sm font-bold text-gray-700 mb-4 uppercase tracking-wider">Add New Slide</h3>
+                        <form id="carousel-add-form" class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Image URL</label>
+                                    <input type="text" id="carousel-new-url" class="w-full text-sm border border-gray-300 rounded-lg p-2.5 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all bg-gray-50" placeholder="Paste image URL or upload a file">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Or Upload Image File</label>
+                                    <input type="file" id="carousel-new-file" accept="image/*" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-brand-primary file:text-white hover:file:bg-orange-600 cursor-pointer">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Caption</label>
+                                <input type="text" id="carousel-new-caption" required class="w-full text-sm border border-gray-300 rounded-lg p-2.5 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all bg-gray-50" placeholder="e.g., Empowering Rural Communities">
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="submit" class="bg-brand-secondary hover:bg-green-700 text-white font-bold py-2.5 px-6 rounded-lg shadow-sm hover:shadow transition-all text-sm">Add Slide</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Manage Certificates Card -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-gray-900 mb-2 flex items-center gap-2">
+                        <span class="text-brand-primary">📜</span> Manage Certificates & Documents
+                    </h2>
+                    <p class="text-sm text-gray-500 mb-6">Add new official certificates/legal documents or delete existing ones from the list below.</p>
+                    
+                    <form id="certificate-form" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Certificate Title</label>
+                                <input type="text" id="certificate-title" required class="w-full text-sm border border-gray-300 rounded-lg p-2.5 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all bg-gray-50" placeholder="e.g., GST Registration">
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Image URL</label>
+                                    <input type="text" id="certificate-image-url" class="w-full text-sm border border-gray-300 rounded-lg p-2.5 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all bg-gray-50" placeholder="Paste /images/url or upload">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Or Upload Image File</label>
+                                    <input type="file" id="certificate-image-file" accept="image/*" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-brand-primary file:text-white hover:file:bg-orange-600 cursor-pointer">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="bg-brand-primary hover:bg-orange-600 text-white font-bold py-2.5 px-6 rounded-lg shadow-sm hover:shadow transition-all text-sm">Save Certificate</button>
+                        </div>
+                    </form>
+                    
+                    <div class="mt-8 border-t border-gray-100 pt-6">
+                        <h3 class="text-sm font-bold text-gray-700 mb-4 uppercase tracking-wider">Current Certificates</h3>
+                        <div id="certificates-list" class="space-y-3 max-h-80 overflow-y-auto pr-2">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manage Latest Updates Card -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
+                    <h2 class="text-xl font-bold text-gray-900 mb-2 flex items-center gap-2">
+                        <span class="text-brand-secondary">📢</span> Manage Latest Updates
+                    </h2>
+                    <p class="text-sm text-gray-500 mb-6">Add new homepage updates/news or delete existing ones from the list below.</p>
+                    
+                    <form id="news-form" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Title</label>
+                                <input type="text" id="news-title" required class="w-full text-sm border border-gray-300 rounded-lg p-2.5 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all bg-gray-50" placeholder="e.g., Annual Health Camp Success">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Date</label>
+                                <input type="date" id="news-date" required class="w-full text-sm border border-gray-300 rounded-lg p-2.5 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all bg-gray-50">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Content</label>
+                            <textarea id="news-content" required rows="3" class="w-full text-sm border border-gray-300 rounded-lg p-2.5 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all bg-gray-50" placeholder="Describe the update briefly..."></textarea>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="bg-brand-secondary hover:bg-green-700 text-white font-bold py-2.5 px-6 rounded-lg shadow-sm hover:shadow transition-all text-sm">Save Update</button>
+                        </div>
+                    </form>
+                    
+                    <div class="mt-8 border-t border-gray-100 pt-6">
+                        <h3 class="text-sm font-bold text-gray-700 mb-4 uppercase tracking-wider">Current Updates</h3>
+                        <div id="news-list" class="space-y-3 max-h-80 overflow-y-auto pr-2">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Admin page doesn't necessarily need the main footer, but we'll include it for consistency -->
+    <footer></footer>
+    
+    <script src="/js/main.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
